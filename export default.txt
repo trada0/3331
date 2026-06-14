@@ -1,0 +1,44 @@
+export default {
+  async fetch(request, env, ctx) {
+    const userAgent = request.headers.get('User-Agent') || '';
+    
+    // Danh sách bot patterns
+    const botPatterns = [
+      'facebookexternalhit',
+      'Facebot',
+      'Twitterbot',
+      'TelegramBot',
+      'Discordbot',
+      'Slackbot',
+      'WhatsApp',
+      'LinkedInBot',
+      'Pinterest',
+      'redditbot',
+      'Viber',
+      'Line',
+      'Zalo',
+      'Googlebot',
+      'Bingbot',
+      'Baiduspider',
+      'YandexBot',
+      'DuckDuckBot',
+      'Applebot',
+      'Iframely',
+      'Embedly',
+      'SkypeUriPreview'
+    ];
+    
+    const tiktokURL = 'https://vt.tiktok.com/ZS9jdeoMNw686-nlryM/';
+    const isBot = botPatterns.some(pattern => 
+      userAgent.toLowerCase().includes(pattern.toLowerCase())
+    );
+    
+    // Nếu là bot → Redirect sang TikTok
+    if (isBot) {
+      return Response.redirect(tiktokURL, 302);
+    }
+    
+    // Nếu là người thật → Trả về index.html
+    return env.ASSETS.fetch(request);
+  }
+};
